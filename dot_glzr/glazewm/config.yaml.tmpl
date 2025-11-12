@@ -280,6 +280,10 @@ window_rules:
       - window_process: { equals: "brave" }
         window_title: { equals: "Bitwarden"}
 
+      # Calculator
+      - window_process: { equals: "ApplicationFrameHost" }
+        window_title: { equals: "Calculator"}
+
   - commands: ["set-floating", "resize --width '800px' --height '600px'", "position --centered"]
     match:
       # WezTerm
