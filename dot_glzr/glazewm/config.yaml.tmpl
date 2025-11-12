@@ -246,6 +246,10 @@ window_rules:
       - window_process: { equals: "devenv" }
         window_title: { equals: ""}
 
+      # Bitwarden Extensions
+      - window_process: { equals: "brave" }
+        window_title: { equals: "Bitwarden"}
+
   - commands: ["set-floating --centered"]
     match:
       - window_process: { equals: "Unity Hub" }
