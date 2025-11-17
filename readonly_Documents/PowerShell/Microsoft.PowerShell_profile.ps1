@@ -31,7 +31,7 @@ Set-PSReadLineKeyHandler -Chord "ctrl+r" -ScriptBlock {
     [Microsoft.PowerShell.PSConsoleReadLine]::Insert($Command)
 }
 Set-PSReadLineKeyHandler -Chord "ctrl+t" -ScriptBlock {
-    $File = "$(fd -d6 -H -E node_modules -E dist -E target -E bin -E obj -E .git -H | fzf --layout=reverse)"
+    $File = "$(fd -d8 -H -E node_modules -E dist -E target -E bin -E obj -E .git -H | fzf --layout=reverse)"
     [Microsoft.PowerShell.PSConsoleReadLine]::Insert($File)
 }
 
