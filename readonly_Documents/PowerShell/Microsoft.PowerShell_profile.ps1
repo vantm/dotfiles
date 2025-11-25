@@ -23,7 +23,7 @@ Set-PSReadLineKeyHandler -Chord "ctrl+w" -Function BackwardDeleteWord
 Set-PSReadLineKeyHandler -Chord "ctrl+p" -Function PreviousHistory
 Set-PSReadLineKeyHandler -Chord "ctrl+n" -Function NextHistory
 Set-PSReadLineKeyHandler -Chord "ctrl+r" -ScriptBlock {
-    $Command = Get-Content -Tail 500 (Get-PSReadlineOption).HistorySavePath `
+    $Command = Get-Content -Tail 10000 (Get-PSReadlineOption).HistorySavePath `
         | %{ $_.ToString().Trim() } `
         | Sort-Object `
         | Get-Unique `
@@ -34,8 +34,6 @@ Set-PSReadLineKeyHandler -Chord "ctrl+t" -ScriptBlock {
     $File = "$(fd -d8 -H -E node_modules -E dist -E target -E bin -E obj -E .git -H | fzf --layout=reverse)"
     [Microsoft.PowerShell.PSConsoleReadLine]::Insert($File)
 }
-
-
 
 $env:EDITOR="nvim"
 $env:SHELL="pwsh"
@@ -48,7 +46,7 @@ function prompt {
     $is_git = "$(git rev-parse --is-inside-work-tree)" -eq "true"
 
     # userinfo
-    $segments += "[$env:USERNAME@$env:COMPUTERNAME]"
+    $segments += "$env:USERNAME@$env:COMPUTERNAME"
 
     # git changes
     if ($true -eq $is_git) {
@@ -59,7 +57,7 @@ function prompt {
         $u = $(echo $status | ?{ $_ -like '`?`?*' } | measure -Line).Lines ?? 0
         $branch_name = $(git branch --show-current)
 
-        $segments += "[`e[93m$u`? `e[92m$a+ `e[94m$m~ `e[91m$d-`e[39m @ `e[95m$branch_name`e[39m]"
+        $segments += "`e[95m $branch_name`e[39m `e[93m$u `e[92m$a `e[94m$m `e[91m$d`e[39m"
     }
 
     # path
@@ -68,7 +66,16 @@ function prompt {
         $dir_path = "~"
     }
     elseif ($dir_path.startswith($env:userprofile)) {
-        $dir_path = $dir_path.replace($env:userprofile, "~")
+        $dir_path = $dir_path.replace($env:userprofile, "~") -replace "\\","/"
+    }
+    elseif ($is_git) {
+        $git_dir = "$(git rev-parse --show-toplevel)" -replace "/","\"
+        $repo_path = $dir_path.replace($git_dir, "") -replace "\\","/"
+        $repo_name = $(git remote get-url origin) -replace "git@github\.com\:","" -replace "\.git","" -replace "https\://github\.com/",""
+        $dir_path = "[ $repo_name] $repo_path"
+    }
+    else {
+        $dir_path = $dir_path -replace "\\","/"
     }
     $segments += $dir_path
 
@@ -79,6 +86,8 @@ function prompt {
     if ($exit_code -ne 0) {
         $status = "`e[91m$`e[39m" 
     }
+
+    $Host.UI.RawUI.WindowTitle = $dir_path
 
     return "$segments_text`n$status "
 }
@@ -119,11 +128,6 @@ function forx {
 
 function .. { cd .. }
 function ... { cd ../.. }
-
-function fdd { fd -td -d5 --path-separator '/' | fzf }
-function fdz { fd -td -d5 --path-separator '/' | fzf | %{ z $_ } }
-function fdf { fd -tf -d5 --path-separator '/' | fzf }
-function fdv { fd -tf -d5 --path-separator '/' | fzf | %{ v $_ } }
 
 function Get-DotnetCounters() {
     $process = $("$(dotnet counters ps | fzf --layout reverse)" -split " ")[1]
@@ -265,7 +269,6 @@ function getenv {
     | %{ $_ -replace '^(.*?=)(?!")(.*)$', '$1"$2"' } `
     | %{ iex $(write "`$env:$_") }
 }
-
 
 Invoke-Expression (&{ zoxide init powershell --cmd cd | Out-String })
 
