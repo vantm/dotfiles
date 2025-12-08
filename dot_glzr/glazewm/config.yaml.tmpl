@@ -287,7 +287,7 @@ window_rules:
   - commands: ["set-floating", "resize --width '800px' --height '600px'", "position --centered"]
     match:
       # WezTerm
-      - window_process: { equals: "wezterm-gui" }
+      - window_process: { equals: "alacritty" }
 
   - commands: ["set-tiling"]
     match:
@@ -381,7 +381,7 @@ keybindings:
 
   # Launch CMD terminal.
   #- commands: ["shell-exec wt"]
-  - commands: ["shell-exec wezterm-gui"]
+  - commands: ["shell-exec alacritty"]
     bindings: ["alt+enter"]
 
   # Change focus to a workspace defined in `workspaces` config.
