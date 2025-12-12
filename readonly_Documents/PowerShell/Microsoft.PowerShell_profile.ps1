@@ -92,7 +92,7 @@ function prompt {
     return "$segments_text`n$status "
 }
 
-function Edit-Chezmoi {
+function chez {
     param([Switch] $Watch)
 
     chezmoi list --include files

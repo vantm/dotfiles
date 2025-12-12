@@ -207,6 +207,7 @@ window_rules:
       - window_process: { equals: "underlords" }
       - window_process: { equals: "dota2" }
       - window_process: { equals: "GalaxyEngine" }
+      - window_class: { equals: "UnrealWindow" }
 
       # MSI Center
       - window_process: { equals: "DCv2" }
@@ -246,6 +247,10 @@ window_rules:
       - window_process: { equals: "devenv" }
         window_title: { equals: ""}
 
+      # Control Panel & Settings
+      - window_process: { equals: "explorer" }
+        window_class: { not_equals: "CabinetWClass"}
+
   - commands: ["set-floating --centered"]
     match:
       - window_process: { equals: "Unity Hub" }
@@ -283,11 +288,6 @@ window_rules:
       # Calculator
       - window_process: { equals: "ApplicationFrameHost" }
         window_title: { equals: "Calculator"}
-
-  - commands: ["set-floating", "resize --width '800px' --height '600px'", "position --centered"]
-    match:
-      # WezTerm
-      - window_process: { equals: "alacritty" }
 
   - commands: ["set-tiling"]
     match:
@@ -332,9 +332,9 @@ keybindings:
     bindings: ["alt+o"]
   - commands: ["resize --height +5%"]
     bindings: ["alt+p"]
-  - commands: ["resize --width -5% --height -3%"]
+  - commands: ["resize --width -5% --height -3%", "position --centered"]
     bindings: ["alt+shift+u"]
-  - commands: ["resize --width +5% --height +3%"]
+  - commands: ["resize --width +5% --height +3%", "position --centered"]
     bindings: ["alt+shift+i"]
 
   # Disables window management and all other keybindings until alt+shift+p
@@ -356,12 +356,12 @@ keybindings:
     bindings: ["alt+shift+space"]
 
   # Change the focused window to be fullscreen.
-  - commands: ["toggle-fullscreen"]
-    bindings: ["alt+n"]
+  #- commands: ["toggle-fullscreen"]
+  #  bindings: ["alt+space"]
 
   # Change the focused window to be tiling.
   - commands: ["toggle-tiling"]
-    bindings: ["alt+m"]
+    bindings: ["alt+ctrl+space"]
 
   # Close focused window.
   - commands: ["close"]
@@ -420,10 +420,10 @@ keybindings:
 
   # Move the focused window's parent workspace to a monitor in a given
   # direction.
-  - commands: ["move-workspace --direction left"]
-    bindings: ["alt+shift+oem_comma"]
-  - commands: ["move-workspace --direction right"]
-    bindings: ["alt+shift+oem_period"]
+  - commands: ["focus --prev-workspace"]
+    bindings: ["alt+oem_comma"]
+  - commands: ["focus --next-workspace"]
+    bindings: ["alt+oem_period"]
 
   # Move focused window to a workspace defined in `workspaces` config.
 #  - commands: ["move --workspace 1", "focus --workspace 1"]
