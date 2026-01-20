@@ -290,7 +290,7 @@ window_rules:
         window_title: { equals: "Calculator"}
 
       # Zalo PC
-      - window_process: { equals: "Zalo" }
+      - window_process: { regex: "^Zalo(Call)?$" }
 
   - commands: ["set-tiling"]
     match:
