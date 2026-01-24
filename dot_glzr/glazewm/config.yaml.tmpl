@@ -289,9 +289,6 @@ window_rules:
       - window_process: { equals: "ApplicationFrameHost" }
         window_title: { equals: "Calculator"}
 
-      # Zalo PC
-      - window_process: { regex: "^Zalo(Call)?$" }
-
   - commands: ["set-tiling"]
     match:
       # Visual Studio 20xx
